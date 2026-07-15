@@ -1,0 +1,159 @@
+/* Hide Streamlit default interface clutter */
+#MainMenu {visibility: hidden;}
+footer {visibility: hidden;}
+header {visibility: hidden;}
+
+/* Custom Fonts and Typography */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Sidebar Custom Styling with Gradient */
+[data-testid="stSidebar"] {
+    background-image: linear-gradient(180deg, #4f46e5 0%, #312e81 100%);
+    color: white;
+}
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #e0e7ff;
+}
+[data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
+    color: white !important;
+}
+
+/* Card layout for tasks */
+.todo-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border-left: 6px solid #94a3b8; /* Default Slate boundary */
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-top: 1px solid #f1f5f9;
+    border-right: 1px solid #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.todo-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+/* Priority color overrides for card left borders */
+.priority-high {
+    border-left-color: #ef4444 !important; /* Soft Rose/Red */
+}
+.priority-medium {
+    border-left-color: #f59e0b !important; /* Soft Amber/Orange */
+}
+.priority-low {
+    border-left-color: #10b981 !important; /* Soft Emerald/Green */
+}
+
+/* Responsive design helpers */
+.todo-card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.todo-card-desc {
+    font-size: 0.925rem;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.todo-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.825rem;
+    color: #64748b;
+}
+
+/* Metric styling refinements */
+[data-testid="stMetricValue"] {
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #4f46e5;
+}
+[data-testid="stMetricLabel"] {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.775rem;
+    letter-spacing: 0.05em;
+    color: #475569;
+}
+[data-testid="stMetric"] {
+    background-color: #ffffff;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+}
+
+/* Button UI polishing */
+.stButton > button {
+    border-radius: 8px !important;
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    padding: 8px 16px !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+/* Primary Button Design */
+.stButton > button[kind="primary"] {
+    background-color: #4f46e5 !important;
+    color: #ffffff !important;
+    border: none !important;
+}
+.stButton > button[kind="primary"]:hover {
+    background-color: #4338ca !important;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25) !important;
+    transform: scale(1.02);
+}
+
+/* Secondary Button Design */
+.stButton > button[kind="secondary"] {
+    border: 1px solid #d1d5db !important;
+    color: #374151 !important;
+    background-color: #ffffff !important;
+}
+.stButton > button[kind="secondary"]:hover {
+    border-color: #9ca3af !important;
+    color: #111827 !important;
+    background-color: #f9fafb !important;
+}
+
+/* Priority and Category badges */
+.custom-badge {
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+}
+
+.badge-low { background-color: #ecfdf5; color: #065f46; }
+.badge-medium { background-color: #fffbeb; color: #92400e; }
+.badge-high { background-color: #fef2f2; color: #991b1b; }
+
+.badge-personal { background-color: #eff6ff; color: #1e40af; }
+.badge-study { background-color: #faf5ff; color: #6b21a8; }
+.badge-office { background-color: #f1f5f9; color: #334155; }
+.badge-shopping { background-color: #fff1f2; color: #9f1239; }
+.badge-other { background-color: #f0fdf4; color: #166534; }
